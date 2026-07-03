@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>生日快乐 · 卢钲聪</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;600;800&display=swap');
+        
+        * {
+            font-family: 'Noto Sans SC', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* 背景浮动光斑 */
+        .glow {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(60px);
+            opacity: 0.4;
+            animation: float 8s ease-in-out infinite alternate;
+            z-index: 0;
+        }
+        @keyframes float {
+            0% { transform: translateY(0) scale(1); }
+            100% { transform: translateY(-30px) scale(1.1); }
+        }
+
+        /* 蜡烛火焰 */
+        .flame {
+            animation: flicker 1.2s ease-in-out infinite alternate;
+            transform-origin: bottom center;
+        }
+        @keyframes flicker {
+            0% { transform: scale(1) rotate(-3deg); }
+            100% { transform: scale(1.15) rotate(3deg); }
+        }
+
+        /* 依次淡入上浮 */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(40px);
+            animation: fadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        .delay-1 { animation-delay: 0.2s; }
+        .delay-2 { animation-delay: 0.5s; }
+        .delay-3 { animation-delay: 0.8s; }
+        .delay-4 { animation-delay: 1.1s; }
+        @keyframes fadeUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* 卡片悬浮 */
+        .card-hover {
+            transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .card-hover:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 40px -15px rgba(71, 85, 105, 0.25);
+        }
+
+        /* 彩带飘落 */
+        .confetti {
+            position: fixed;
+            top: -10px;
+            width: 8px;
+            height: 16px;
+            opacity: 0;
+            animation: fall linear forwards;
+            z-index: 999;
+        }
+        @keyframes fall {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+        }
+
+        .text-gradient {
+            background: linear-gradient(135deg, #334155 0%, #64748b 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+    </style>
+</head>
+<body class="text-slate-700 flex items-center justify-center p-6">
+
+    <!-- 背景光斑 -->
+    <div class="glow w-72 h-72 bg-blue-300 top-10 -left-20"></div>
+    <div class="glow w-80 h-80 bg-slate-300 bottom-10 -right-20" style="animation-delay: -3s"></div>
+
+    <div class="relative z-10 max-w-lg w-full">
+        
+        <!-- 标题区 -->
+        <div class="text-center fade-up">
+            <p class="text-slate-400 tracking-[0.4em] text-xs mb-4">HAPPY BIRTHDAY</p>
+            <h1 class="text-5xl md:text-6xl font-extrabold text-gradient mb-3">卢钲聪</h1>
+            <p class="text-slate-500 text-base">新岁将至，万事胜意</p>
+        </div>
+
+        <!-- 生日蛋糕 -->
+        <div class="fade-up delay-1 my-12 flex justify-center">
+            <div class="relative">
+                <!-- 蜡烛 -->
+                <div class="flex justify-center gap-5 mb-2">
+                    <div class="w-1.5 h-9 bg-white rounded-sm relative shadow-sm">
+                        <div class="flame absolute -top-4 left-1/2 -translate-x-1/2 w-2.5 h-5 bg-gradient-to-t from-orange-400 via-yellow-300 to-yellow-100 rounded-full"></div>
+                    </div>
+                    <div class="w-1.5 h-9 bg-white rounded-sm relative shadow-sm">
+                        <div class="flame absolute -top-4 left-1/2 -translate-x-1/2 w-2.5 h-5 bg-gradient-to-t from-orange-400 via-yellow-300 to-yellow-100 rounded-full" style="animation-delay: 0.4s"></div>
+                    </div>
+                    <div class="w-1.5 h-9 bg-white rounded-sm relative shadow-sm">
+                        <div class="flame absolute -top-4 left-1/2 -translate-x-1/2 w-2.5 h-5 bg-gradient-to-t from-orange-400 via-yellow-300 to-yellow-100 rounded-full" style="animation-delay: 0.8s"></div>
+                    </div>
+                </div>
+                <!-- 蛋糕顶层 -->
+                <div class="w-44 h-14 bg-gradient-to-b from-white to-slate-100 rounded-t-2xl mx-auto relative shadow-md overflow-hidden">
+                    <div class="absolute bottom-0 w-full h-3 bg-slate-200"></div>
+                    <div class="absolute top-3 left-4 w-2 h-2 rounded-full bg-blue-400"></div>
+                    <div class="absolute top-3 right-6 w-2 h-2 rounded-full bg-blue-400"></div>
+                </div>
+                <!-- 蛋糕底层 -->
+                <div class="w-56 h-16 bg-gradient-to-b from-slate-100 to-slate-200 rounded-b-2xl mx-auto -mt-1 relative shadow-lg overflow-hidden">
+                    <div class="absolute top-4 w-full h-0.5 bg-white/60"></div>
+                    <div class="absolute bottom-0 w-full h-4 bg-slate-300/50"></div>
+                </div>
+                <!-- 托盘 -->
+                <div class="w-64 h-2 bg-white rounded-full mx-auto -mt-1 shadow-lg"></div>
+            </div>
+        </div>
+
+        <!-- 祝福卡片 -->
+        <div class="fade-up delay-2 card-hover bg-white/70 backdrop-blur-md border border-white/80 rounded-2xl p-6 shadow-sm">
+            <p class="text-slate-600 leading-7 text-center">
+                愿你新的一岁，奔赴山海，不负热爱。
+                <br>
+                前路坦荡无忧，身边好友常伴。
+                <br>
+                生日快乐，万事顺意。
+            </p>
+        </div>
+
+        <!-- 三个关键词 -->
+        <div class="grid grid-cols-3 gap-4 mt-5 fade-up delay-3">
+            <div class="card-hover bg-white/70 backdrop-blur-md border border-white/80 rounded-xl py-5 text-center shadow-sm">
+                <p class="text-xl font-bold text-slate-700">顺遂</p>
+                <p class="text-xs text-slate-400 mt-1">百事从欢</p>
+            </div>
+            <div class="card-hover bg-white/70 backdrop-blur-md border border-white/80 rounded-xl py-5 text-center shadow-sm">
+                <p class="text-xl font-bold text-slate-700">自在</p>
+                <p class="text-xs text-slate-400 mt-1">随心而行</p>
+            </div>
+            <div class="card-hover bg-white/70 backdrop-blur-md border border-white/80 rounded-xl py-5 text-center shadow-sm">
+                <p class="text-xl font-bold text-slate-700">热忱</p>
+                <p class="text-xs text-slate-400 mt-1">永远少年</p>
+            </div>
+        </div>
+
+        <!-- 底部 -->
+        <div class="text-center mt-10 fade-up delay-4">
+            <p class="text-slate-400 text-sm">— 致兄弟 —</p>
+            <p class="text-slate-300 text-xs mt-2">点击屏幕，吹灭蜡烛许个愿</p>
+        </div>
+
+    </div>
+
+    <script>
+        let blown = false;
+
+        // 点击吹蜡烛 + 撒彩带
+        document.body.addEventListener('click', () => {
+            if (blown) return;
+            blown = true;
+
+            // 蜡烛熄灭
+            document.querySelectorAll('.flame').forEach(f => {
+                f.style.transition = 'opacity 0.8s ease';
+                f.style.opacity = '0';
+            });
+
+            // 撒彩带
+            createConfetti();
+
+            setTimeout(() => {
+                alert('🎂 愿望已收到！祝卢钲聪生日快乐！');
+            }, 900);
+        });
+
+        // 生成彩带
+        function createConfetti() {
+            const colors = ['#64748b', '#94a3b8', '#cbd5e1', '#f8fafc', '#3b82f6'];
+            for (let i = 0; i < 80; i++) {
+                const c = document.createElement('div');
+                c.className = 'confetti';
+                c.style.left = Math.random() * 100 + 'vw';
+                c.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                c.style.animationDuration = (Math.random() * 3 + 2.5) + 's';
+                c.style.animationDelay = Math.random() * 0.5 + 's';
+                c.style.transform = `rotate(${Math.random() * 360}deg)`;
+                document.body.appendChild(c);
+                
+                setTimeout(() => c.remove(), 6000);
+            }
+        }
+    </script>
+</body>
+</html>
