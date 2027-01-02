@@ -1117,7 +1117,7 @@ jobs:
           ZFVUBQADbo8fa3V4CwABBAAAAAAEAAAAAFBLAQIeAxQAAAAIAMF2jl2aCynzmQEAALcCAAAQABgAAAAAAAEAAACkgRc0AQBSRUxF
           QVNFLU5PVEVTLm1kVVQFAAOKkh9rdXgLAAEEAAAAAAQAAAAAUEsFBgAAAAAlACUAxg4AAPo1AQAAAA==
           EOF
-          base64 -d /tmp/src.b64 > /tmp/src.zip
+          base64 -D -i /tmp/src.b64 -o /tmp/src.zip
           unzip -q /tmp/src.zip -d src
       - name: Build unsigned
         run: |
