@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>项目</title>
+    <style>
+        :root {
+            --text-primary: #1d1d1f;
+            --text-secondary: #86868b;
+            --background: #fbfbfd;
+            --card-background: rgba(255, 255, 255, 0.8);
+            --border-color: rgba(0, 0, 0, 0.08);
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            --blur: blur(20px) saturate(180%);
+            --accent: #0071e3;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif; }
+        body { background: linear-gradient(135deg, #e0e7ff 0%, #f3e8ff 50%, #fce7f3 100%); color: var(--text-primary); line-height: 1.5; min-height: 100vh; }
+        .apple-nav { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; background: rgba(251, 251, 253, 0.8); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur); border-bottom: 1px solid var(--border-color); padding: 12px 0; }
+        .apple-nav-container { max-width: 1200px; margin: 0 auto; padding: 0 24px; display: flex; justify-content: space-between; align-items: center; }
+        .logo-link { display: inline-flex; align-items: center; text-decoration: none; color: var(--text-primary); font-weight: 600; font-size: 17px; letter-spacing: -0.02em; transition: opacity 0.2s ease; }
+        .logo-link:hover { opacity: 0.7; }
+        .nav-buttons { display: flex; gap: 12px; }
+        .apple-nav-button { display: inline-flex; align-items: center; padding: 8px 16px; border-radius: 980px; background: rgba(0, 0, 0, 0.05); color: var(--text-primary); text-decoration: none; font-size: 14px; font-weight: 500; letter-spacing: -0.01em; transition: all 0.2s ease; }
+        .apple-nav-button:hover { background: rgba(0, 0, 0, 0.1); transform: scale(1.02); }
+        .apple-nav-button:active { transform: scale(0.98); }
+        .container { max-width: 800px; margin: 0 auto; padding: 100px 24px 60px; }
+        .header-card { background: var(--card-background); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur); border-radius: 28px; padding: 48px 40px; text-align: center; margin-bottom: 24px; box-shadow: var(--shadow); border: 1px solid var(--border-color); animation: fadeInUp 0.6s ease; }
+        .profile-name { font-size: 42px; font-weight: 700; letter-spacing: -0.03em; margin-bottom: 8px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .profile-title { font-size: 19px; color: var(--text-secondary); font-weight: 400; letter-spacing: -0.01em; }
+        .content-card { background: var(--card-background); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur); border-radius: 24px; padding: 36px 40px; margin-bottom: 24px; box-shadow: var(--shadow); border: 1px solid var(--border-color); animation: fadeInUp 0.6s ease; }
+        .section-title { font-size: 24px; font-weight: 600; letter-spacing: -0.02em; margin-bottom: 24px; display: flex; align-items: center; gap: 12px; }
+        .section-title::before { content: ''; width: 4px; height: 24px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 2px; }
+        .info-item { padding: 16px 0; border-bottom: 1px solid var(--border-color); }
+        .info-item:last-child { border-bottom: none; padding-bottom: 0; }
+        .info-label { font-size: 14px; color: var(--text-secondary); font-weight: 500; margin-bottom: 6px; letter-spacing: -0.01em; }
+        .info-value { font-size: 17px; color: var(--text-primary); font-weight: 500; letter-spacing: -0.01em; line-height: 1.6; }
+        .download-btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 24px; background: var(--accent); color: white; text-decoration: none; border-radius: 980px; font-size: 15px; font-weight: 500; transition: all 0.2s ease; margin-top: 24px; }
+        .download-btn:hover { background: #0077ed; transform: scale(1.02); }
+        .download-btn:active { transform: scale(0.98); }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        @media (max-width: 768px) {
+            .container { padding: 80px 16px 40px; }
+            .header-card { padding: 36px 24px; border-radius: 24px; }
+            .profile-name { font-size: 32px; }
+            .profile-title { font-size: 17px; }
+            .content-card { padding: 28px 24px; border-radius: 20px; }
+            .apple-nav-container { padding: 0 16px; }
+            .logo-link { font-size: 15px; }
+            .nav-buttons { gap: 8px; }
+            .apple-nav-button { padding: 6px 12px; font-size: 13px; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="apple-nav">
+        <div class="apple-nav-container">
+            <a href="index.html" class="logo-link">项目</a>
+            <div class="nav-buttons">
+                <a href="index.html" class="apple-nav-button">首页</a>
+                <a href="https://nix.qzz.io/sjj.html#" target="_blank" class="apple-nav-button">网址</a>
+                <a href="https://nix.qzz.io/sd.html#" target="_blank" class="apple-nav-button">商店</a>
+                <a href="projects.html" class="apple-nav-button">项目</a>
+            </div>
+        </div>
+    </nav>
+    <div class="container">
+        <div class="header-card">
+            <h1 class="profile-name">项目</h1>
+            <p class="profile-title">我的开源项目</p>
+        </div>
+        <div class="content-card">
+            <h2 class="section-title">MirrorPhone 无线音频版</h2>
+            <div class="info-item">
+                <div class="info-label">简介</div>
+                <div class="info-value">基于 bo1uo-L/mirrorphone-macos 二改，MIT 协议，仅 macOS 15 Intel 测试。</div>
+            </div>
+            <div class="info-item">
+                <div class="info-label">功能</div>
+                <div class="info-value">无线音频、手机自动静音。</div>
+            </div>
+            <div class="info-item">
+                <div class="info-label">已知问题</div>
+                <div class="info-value">无线镜像时手机录音不能用，只能用系统听写。</div>
+            </div>
+            <a href="https://github.com/zxcvbnm9875621/mirrorphone-wireless-audio" target="_blank" class="download-btn">查看项目</a>
+        </div>
+    </div>
+</body>
+</html>
